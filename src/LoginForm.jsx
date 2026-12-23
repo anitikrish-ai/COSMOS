@@ -1,6 +1,6 @@
 import { useId, useRef, useState } from "react";
 import { GlassButton, GlassSwitch, useGlassTone } from "@glass-hq/liquid-glass/react";
-import { signIn } from "./auth";
+import { DEMO_ACCOUNT, signIn } from "./auth";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -56,6 +56,14 @@ export default function LoginForm({ glass, onSuccess }) {
   const busy = phase === "loading";
   const done = phase === "done";
 
+  function fillDemoAccount() {
+    setEmail(DEMO_ACCOUNT.email);
+    setPassword(DEMO_ACCOUNT.password);
+    setServerError("");
+    setSubmitted(false);
+    setTouched({ email: false, password: false });
+  }
+
   async function handleSubmit(event) {
     event.preventDefault();
     setSubmitted(true);
@@ -97,6 +105,15 @@ export default function LoginForm({ glass, onSuccess }) {
         <h1>Welcome back</h1>
         <p>Sign in to pick up where you left off.</p>
       </header>
+
+      <div className="demo-hint">
+        <p>
+          Demo account: <code>{DEMO_ACCOUNT.email}</code> / <code>{DEMO_ACCOUNT.password}</code>
+        </p>
+        <button type="button" className="text-button" onClick={fillDemoAccount}>
+          Use demo account
+        </button>
+      </div>
 
       <div className="field">
         <label htmlFor={`${uid}-email`}>Email</label>
