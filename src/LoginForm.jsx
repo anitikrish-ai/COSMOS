@@ -32,7 +32,7 @@ function PlainSwitch({ checked, onCheckedChange, ...rest }) {
   );
 }
 
-export default function LoginForm({ glass }) {
+export default function LoginForm({ glass, onSuccess }) {
   // Only meaningful inside glass; returns null otherwise.
   const tone = useGlassTone();
   const uid = useId();
@@ -72,6 +72,8 @@ export default function LoginForm({ glass }) {
     try {
       await signIn({ email: email.trim(), password, keepSignedIn });
       setPhase("done");
+      // Let the success message show briefly before moving on.
+      setTimeout(() => onSuccess?.({ email: email.trim() }), 700);
     } catch (error) {
       setPhase("idle");
       // Deliberately vague: don't reveal whether the email exists.

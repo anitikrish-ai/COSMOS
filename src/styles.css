@@ -47,7 +47,7 @@ body {
 }
 
 /* Solid fallback for browsers without WebGL2, and for people who ask for less transparency. */
-.card--solid {
+.surface--solid {
   background: light-dark(rgba(255, 255, 255, 0.97), rgba(28, 30, 44, 0.97));
   border: 1px solid light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.12));
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
@@ -346,7 +346,8 @@ body {
 
 /* Reduced motion: cross-fade in place. No sliding, no springs. */
 @media (prefers-reduced-motion: reduce) {
-  .login {
+  .login,
+  .home {
     animation: fade 200ms ease both;
   }
 
@@ -354,5 +355,156 @@ body {
   .plain-switch-knob,
   .field input {
     transition: none;
+  }
+}
+
+/* ---------- Shared surface and buttons ---------- */
+
+.surface {
+  position: relative;
+}
+
+.action {
+  --lg-button-height: 40px;
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  flex: none;
+}
+
+.action--solid {
+  background: transparent;
+  border: 1px solid var(--field-edge);
+}
+
+.action:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* ---------- Home page ---------- */
+
+.page--top {
+  place-items: start center;
+}
+
+.home {
+  --ink: light-dark(#1d1d1f, #f2f2f7);
+  --ink-soft: light-dark(rgba(29, 29, 31, 0.68), rgba(242, 242, 247, 0.68));
+  --field-edge: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.16));
+  --divider: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.14));
+  --focus: #0a84ff;
+
+  width: min(100%, 720px);
+  display: grid;
+  gap: 28px;
+  color: var(--ink);
+  animation: arrive 460ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.home-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.home-head h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.stat {
+  display: grid;
+  gap: 4px;
+  padding: 20px 16px;
+}
+
+.stat-value {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+}
+
+.home h2 {
+  margin: 0 0 12px 4px;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.list {
+  padding: 4px 20px;
+}
+
+.list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--divider);
+}
+
+.list-row:first-child {
+  border-top: 0;
+}
+
+.row-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.row-detail {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.row-time {
+  font-size: 13px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .stat-value {
+    font-size: 28px;
+  }
+  .home-head h1 {
+    font-size: 26px;
   }
 }

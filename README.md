@@ -1,7 +1,7 @@
-# Login page (Liquid Glass)
+# Login and home page (Liquid Glass)
 
-A sign-in page built with `@glass-hq/liquid-glass` (React 19) and styled to Apple's
-motion, materials, and typography guidance.
+A sign-in page and a home page built with `@glass-hq/liquid-glass` (React 19).
+Signing in opens the home page. Sign out returns to the login page.
 
 ## Run it
 
@@ -17,16 +17,19 @@ Demo account: `demo@example.com` / `password123`
 
 | File | What it does |
 | --- | --- |
-| `src/LoginPage.jsx` | Picks the glass card, or a solid card if WebGL2 is missing or reduced transparency is requested |
+| `src/App.jsx` | Switches between login and home (simple state, no router) |
+| `src/LoginPage.jsx` | Wraps the login form in a glass or solid surface |
 | `src/LoginForm.jsx` | The form: inline validation, password reveal, keep-signed-in switch, busy and error states |
+| `src/HomePage.jsx` | The home page: greeting, summary tiles, recent activity, sign out. Placeholder data. |
+| `src/Surface.jsx` | Shared `Surface` and `ActionButton`: glass when available, solid otherwise |
+| `src/glass.js` | Checks for WebGL2 and reduced transparency |
 | `src/auth.js` | **Replace the body of `signIn()` with your real sign-in request.** |
-| `src/App.jsx` | Backdrop orbs. Glass needs color and texture behind it to look like glass. |
 | `src/styles.css` | Typography, colors, focus rings, reduced-motion rules |
 
 ## Notes
 
-- The text color follows `useGlassTone()`, so it stays readable as the glass
-  over the backdrop changes between light and dark.
+- Text color follows the glass behind it, so it stays readable in light and dark modes.
 - Glass needs WebGL2 and `OffscreenCanvas` (Safari 17.5+, Chrome 123+, Firefox 128+).
-  Other browsers get the solid card.
-- Motion follows `prefers-reduced-motion`. Reduced transparency swaps the glass for the solid card.
+  Other browsers get solid surfaces with the same layout.
+- Motion follows `prefers-reduced-motion`. Reduced transparency swaps the glass for solid surfaces.
+- The home page's stats, recent activity, and greeting use placeholder data.
