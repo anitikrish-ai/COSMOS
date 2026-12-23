@@ -1,0 +1,358 @@
+/* ---------- Base ---------- */
+
+:root {
+  color-scheme: light dark;
+  font: 16px/1.5 system-ui, -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #0c0e1e;
+}
+
+/* ---------- Background ---------- */
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+  background: light-dark(#f2f2f7, #000000);
+}
+
+/* ---------- Glass card ---------- */
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 392px);
+  padding: 36px 28px 26px;
+  border-radius: 36px;
+}
+
+/* Solid fallback for browsers without WebGL2, and for people who ask for less transparency. */
+.card--solid {
+  background: light-dark(rgba(255, 255, 255, 0.97), rgba(28, 30, 44, 0.97));
+  border: 1px solid light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.12));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+}
+
+/* ---------- Form ---------- */
+
+/* Text color comes from the tone that useGlassTone() reports for the glass behind the form. */
+.login {
+  --ink: light-dark(#1d1d1f, #f2f2f7);
+  --ink-soft: light-dark(rgba(29, 29, 31, 0.68), rgba(242, 242, 247, 0.68));
+  --field: light-dark(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.08));
+  --field-edge: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.16));
+  --accent: light-dark(#0062dd, #6fb4ff);
+  --error: light-dark(#b3261e, #ff9a90);
+  --focus: #0a84ff;
+
+  display: grid;
+  gap: 18px;
+  color: var(--ink);
+  animation: arrive 460ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.login[data-tone="light"] {
+  --ink: #1d1d1f;
+  --ink-soft: rgba(29, 29, 31, 0.68);
+  --field: rgba(255, 255, 255, 0.62);
+  --field-edge: rgba(0, 0, 0, 0.12);
+  --accent: #0062dd;
+  --error: #b3261e;
+}
+
+.login[data-tone="dark"] {
+  --ink: #f5f5f7;
+  --ink-soft: rgba(245, 245, 247, 0.72);
+  --field: rgba(0, 0, 0, 0.28);
+  --field-edge: rgba(255, 255, 255, 0.2);
+  --accent: #8ec2ff;
+  --error: #ff9a90;
+}
+
+.login-head {
+  text-align: center;
+}
+
+.login-head h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em; /* tighter tracking at display size */
+}
+
+.login-head p {
+  margin: 8px 0 0;
+  font-size: 16px;
+  color: var(--ink-soft);
+  letter-spacing: -0.005em;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em; /* small text gets slightly open tracking */
+  color: var(--ink-soft);
+  padding-left: 2px;
+}
+
+.label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.field input {
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  border: 1px solid var(--field-edge);
+  border-radius: 14px;
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px; /* 16px or larger stops iOS from zooming on focus */
+  letter-spacing: 0;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.field input:focus-visible {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--focus) 35%, transparent);
+}
+
+.field input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.input-wrap {
+  position: relative;
+}
+
+.input-wrap input {
+  padding-right: 68px;
+}
+
+.reveal {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  height: 44px;
+  min-width: 52px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reveal:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 0;
+}
+
+.field-error {
+  margin: 0;
+  padding-left: 2px;
+  font-size: 13px;
+  color: var(--error);
+}
+
+.text-link {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+.text-link--small {
+  font-size: 13px;
+}
+
+.text-link:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 2px;
+}
+
+.row-label {
+  font-size: 15px;
+}
+
+.plain-switch {
+  position: relative;
+  flex: none;
+  width: 51px;
+  height: 31px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--field-edge);
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.plain-switch[data-on] {
+  background: #34c759;
+}
+
+.plain-switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform 280ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.plain-switch[data-on] .plain-switch-knob {
+  transform: translateX(20px);
+}
+
+.form-error {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--error) 14%, transparent);
+  color: var(--error);
+  font-size: 14px;
+}
+
+.form-success {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: color-mix(in srgb, #34c759 18%, transparent);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+/* ---------- Primary button ---------- */
+
+.primary {
+  --lg-button-height: 52px;
+  width: 100%;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+
+.primary--solid {
+  height: 52px;
+  background: #0a6cff;
+}
+
+.primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.primary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.login-foot {
+  margin: 4px 0 0;
+  text-align: center;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.login-foot a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-foot a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Reduced motion: cross-fade in place. No sliding, no springs. */
+@media (prefers-reduced-motion: reduce) {
+  .login {
+    animation: fade 200ms ease both;
+  }
+
+  .plain-switch,
+  .plain-switch-knob,
+  .field input {
+    transition: none;
+  }
+}
