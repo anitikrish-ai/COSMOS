@@ -1,4 +1,6 @@
+import { SeasonPanel, ShufflePanel, TopAnimePanel } from "./AnimeSections";
 import { ActionButton, Surface } from "./Surface";
+import { useAnimeData } from "./useAnimeData";
 
 // Placeholder content. Replace with your real data.
 const STATS = [
@@ -34,6 +36,8 @@ export default function HomePage({ glass, email, onSignOut }) {
     day: "numeric",
   });
 
+  const { top, season, retry } = useAnimeData();
+
   return (
     <main className="home">
       <header className="home-head">
@@ -57,6 +61,21 @@ export default function HomePage({ glass, email, onSignOut }) {
         ))}
       </section>
 
+      <section aria-labelledby="top-title">
+        <h2 id="top-title">Top anime right now</h2>
+        <TopAnimePanel glass={glass} state={top} onRetry={retry} />
+      </section>
+
+      <section aria-labelledby="season-title">
+        <h2 id="season-title">Airing this season</h2>
+        <SeasonPanel glass={glass} state={season} onRetry={retry} />
+      </section>
+
+      <section aria-labelledby="pick-title">
+        <h2 id="pick-title">A pick for you</h2>
+        <ShufflePanel glass={glass} state={top} onRetry={retry} />
+      </section>
+
       <section aria-labelledby="recent-title">
         <h2 id="recent-title">Recent activity</h2>
         <Surface glass={glass} radius={28} className="list">
@@ -71,6 +90,14 @@ export default function HomePage({ glass, email, onSignOut }) {
           ))}
         </Surface>
       </section>
+
+      <p className="attribution">
+        Anime data from{" "}
+        <a href="https://jikan.moe" target="_blank" rel="noreferrer">
+          Jikan
+        </a>
+        , an unofficial API for MyAnimeList.
+      </p>
     </main>
   );
 }

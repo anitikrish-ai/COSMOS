@@ -21,7 +21,7 @@ body,
 }
 
 body {
-  background: #0c0e1e;
+  background: light-dark(#f2f2f7, #000000);
 }
 
 /* ---------- Background ---------- */
@@ -392,6 +392,7 @@ body {
 
 .page--top {
   place-items: start center;
+  grid-template-columns: minmax(0, 1fr); /* stops wide content (poster rows) from widening the page */
 }
 
 .home {
@@ -402,7 +403,9 @@ body {
   --focus: #0a84ff;
 
   width: min(100%, 720px);
+  min-width: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* the column fits the screen, not the widest child */
   gap: 28px;
   color: var(--ink);
   animation: arrive 460ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
@@ -547,4 +550,183 @@ body {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+/* ---------- Anime sections (home page) ---------- */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.panel {
+  padding: 16px;
+}
+
+.row-scroll {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 2px 2px 10px;
+  scroll-snap-type: x proximity;
+}
+
+.season-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 16px;
+}
+
+.poster {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  width: 128px;
+  flex: none;
+  color: var(--ink);
+  text-decoration: none;
+  scroll-snap-align: start;
+}
+
+.season-grid .poster {
+  width: auto;
+}
+
+.poster:hover .poster-title {
+  text-decoration: underline;
+}
+
+.poster:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.poster-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+  background: var(--field-edge);
+}
+
+.poster-title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.poster-meta {
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.poster--skeleton {
+  pointer-events: none;
+}
+
+.poster--skeleton .poster-img {
+  opacity: 0.5;
+}
+
+.skel-line {
+  display: block;
+  height: 10px;
+  width: 80%;
+  border-radius: 6px;
+  background: var(--field-edge);
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.feature-img {
+  display: block;
+  width: 112px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+  background: var(--field-edge);
+}
+
+.feature-body h3 {
+  margin: 2px 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.feature-meta {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.feature-synopsis {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.feature-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.feature-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.feature-link:hover {
+  text-decoration: underline;
+}
+
+.notice {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+.notice p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.attribution {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.attribution a {
+  color: inherit;
+}
+
+@media (max-width: 480px) {
+  .feature {
+    grid-template-columns: 96px 1fr;
+  }
+  .feature-img {
+    width: 96px;
+  }
 }
